@@ -6,7 +6,10 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="clr-namespace:Schemo"
     mc:Ignorable="d"
-    Title="Schemo v0.1.0-alpha" Height="450" Width="800">
+    Title="Schemo v0.1.0-alpha" 
+    Height="450"
+    Width="800"
+    >
     
     <Grid>
         <Grid.ColumnDefinitions>
@@ -26,6 +29,7 @@
                 FontSize="18"
                 Margin="10"
             />
+              
 
         </Border>
 
