@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,6 +17,7 @@ namespace Schemo
     /// </summary>
     public partial class MainWindow : Window
     {
+        private Rectangle selectedResistor = null;
         public MainWindow()
         {
             InitializeComponent();
@@ -26,21 +28,44 @@ namespace Schemo
         private void DrawResistor(double x, double y)
         {
             // 抵抗の長方形
+            /* 
+             * Rectangle resistor = new Rectangle()
+             * Rectangle resistor...長方形の図形を扱う型でresistorを宣言している
+             */ 
             Rectangle resistor = new Rectangle();
 
-            resistor.Width = 60;
-            resistor.Height = 30;
-            resistor.Stroke = Brushes.Black;
-            resistor.StrokeThickness = 2;
+            resistor.Width = 60; // 長方形の幅指定
+            resistor.Height = 30; // 長方形の高さ指定
+            resistor.Stroke = Brushes.Black; // 長方形の色指定("Stroke"...図形の輪郭線の色のこと)
+            resistor.StrokeThickness = 2; // 長方形の線の太さ指定
 
-            Canvas.SetLeft(resistor, x);
-            Canvas.SetTop(resistor, y);
+            resistor.MouseDown += (sender, e) =>
+            {
+                if(selectedResistor == resistor)
+                {
+                    resistor.Stroke = Brushes.Black;
+                    selectedResistor = null;
+                }
+                else
+                {
+                    if(selectedResistor != null)
+                    {
+                        selectedResistor.Stroke = Brushes.Black;
+                    }
 
-            CircuitCanvas.Children.Add(resistor);
+                    selectedResistor = resistor;
+                    resistor.Stroke = Brushes.Red;
+                }
+            };
+
+            Canvas.SetLeft(resistor, x); // resistorの左端の基準を"x"にする
+            Canvas.SetTop(resistor, y); // resistorの上端の基準を"y"にする
+
+            CircuitCanvas.Children.Add(resistor); // 描画する
 
             // 左側の導線
             Line leftWire = new Line();
-            leftWire.X1 = x - 50;
+            leftWire.X1 = x - 50; // この辺はx,yの始点,終点を決めている
             leftWire.Y1 = y + 15;
             leftWire.X2 = x;
             leftWire.Y2 = y + 15;
